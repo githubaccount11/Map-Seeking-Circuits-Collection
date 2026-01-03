@@ -1,0 +1,60 @@
+==================================================
+Job started at: Thu Jan  1 07:40:48 PM PST 2026
+Running on node: orcaga01
+CPUs per task: 8
+Working directory: /home/lordamdal/Fishbowl/HDCMNIST/MSC_Simple
+Python version: Python 3.9.23
+==================================================
+NumPy version: 2.0.2
+==================================================
+Starting Map Seeking Circuits (MSC) on CIFAR-10
+==================================================
+============================================================
+Map Seeking Circuits (MSC) - CIFAR-10 Classification
+============================================================
+
+Loading CIFAR-10 dataset...
+Downloading CIFAR-10...
+Extracting...
+Done!
+Training samples: 50000
+Test samples: 10000
+
+Initializing Map Seeking Circuit...
+
+Storing 100 templates per class...
+Stored 1000 templates total.
+
+Evaluating on 500 test samples...
+
+Processing 100/500...
+Processing 200/500...
+Processing 300/500...
+Processing 400/500...
+Processing 500/500...
+
+============================================================
+MSC Classification Accuracy: 27.00%
+============================================================
+
+Example Predictions:
+----------------------------------------
+  ✗ True: cat          | Predicted: ship         | Confidence: 0.0018
+  ✓ True: ship         | Predicted: ship         | Confidence: 0.0036
+  ✓ True: ship         | Predicted: ship         | Confidence: 0.0036
+  ✗ True: airplane     | Predicted: ship         | Confidence: 0.0043
+  ✗ True: frog         | Predicted: deer         | Confidence: 0.0017
+  ✗ True: frog         | Predicted: cat          | Confidence: 0.0016
+  ✗ True: automobile   | Predicted: dog          | Confidence: 0.0021
+  ✗ True: frog         | Predicted: ship         | Confidence: 0.0024
+  ✗ True: cat          | Predicted: ship         | Confidence: 0.0014
+  ✗ True: automobile   | Predicted: ship         | Confidence: 0.0025
+
+Note: This is a simple implementation. Accuracy can be improved by:
+  - Using more templates per class
+  - Adding transformation invariance (shifts, rotations)
+  - Using better feature representations
+  - Tuning hyperparameters
+==================================================
+Job finished at: Thu Jan  1 07:41:08 PM PST 2026
+==================================================

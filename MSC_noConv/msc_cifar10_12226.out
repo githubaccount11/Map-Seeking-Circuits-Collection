@@ -1,0 +1,302 @@
+==================================================
+Job started at: Wed Dec 31 01:10:58 PM PST 2025
+Running on node: orcaga01
+GPU info:
+name, memory.total [MiB]
+NVIDIA L40S, 46068 MiB
+==================================================
+
+==========================================
+Running IMPROVED MSC Models on CIFAR-10
+(Using HOG + Color Histograms + Spatial features)
+==========================================
+
+==========================================
+1/3: Running IMPROVED MSC
+(HOG + Color Histogram + Spatial Grid features)
+==========================================
+============================================================
+Map Seeking Circuits (MSC) - CIFAR-10 Classification
+============================================================
+
+Model: improved
+Prototypes per class: 100
+Competition iterations: 10
+Competition strength: 3.0
+Selection method: diverse
+
+----------------------------------------
+Loading CIFAR-10 dataset...
+Downloading CIFAR-10 from https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz...
+Download complete!
+Verifying download...
+Extracting...
+CIFAR-10 extracted to ./data/cifar-10-batches-py
+Loaded CIFAR-10:
+  Training: (50000, 32, 32, 3), (50000,)
+  Test: (10000, 32, 32, 3), (10000,)
+Creating training subset (5000 samples per class)...
+Creating test subset (1000 samples per class)...
+
+Training set: 50000 images
+Test set: 10000 images
+After split - Train: 45000, Val: 5000
+
+----------------------------------------
+Creating model...
+
+----------------------------------------
+Training...
+Training Improved MSC with 45000 images...
+  Processing class 0 (4500 images)...
+  Processing class 1 (4500 images)...
+  Processing class 2 (4500 images)...
+  Processing class 3 (4500 images)...
+  Processing class 4 (4500 images)...
+  Processing class 5 (4500 images)...
+  Processing class 6 (4500 images)...
+  Processing class 7 (4500 images)...
+  Processing class 8 (4500 images)...
+  Processing class 9 (4500 images)...
+Cached 1000 prototype features
+Selected 1000 prototypes across 10 classes
+
+Training completed in 90.04 seconds
+
+----------------------------------------
+Evaluating on validation set...
+Evaluating Improved MSC on 5000 images...
+  Processed 1000/5000 images
+  Processed 2000/5000 images
+  Processed 3000/5000 images
+  Processed 4000/5000 images
+  Processed 5000/5000 images
+
+Validation Results:
+  Accuracy: 27.60%
+  Correct: 1380/5000
+  Time: 10.23s
+
+----------------------------------------
+Evaluating on test set...
+Evaluating Improved MSC on 10000 images...
+  Processed 1000/10000 images
+  Processed 2000/10000 images
+  Processed 3000/10000 images
+  Processed 4000/10000 images
+  Processed 5000/10000 images
+  Processed 6000/10000 images
+  Processed 7000/10000 images
+  Processed 8000/10000 images
+  Processed 9000/10000 images
+  Processed 10000/10000 images
+
+Test Results:
+  Accuracy: 27.03%
+  Correct: 2703/10000
+  Time: 20.45s
+
+Per-class accuracy:
+  airplane: 15.40%
+  automobile: 38.10%
+  bird: 2.80%
+  cat: 2.40%
+  deer: 32.40%
+  dog: 22.70%
+  frog: 15.00%
+  horse: 26.20%
+  ship: 53.20%
+  truck: 62.10%
+
+Results saved to ./results/results_improved.json
+
+==========================================
+2/3: Running NEAREST PROTOTYPE MSC
+(k-NN with HOG + Color Histogram features)
+==========================================
+============================================================
+Map Seeking Circuits (MSC) - CIFAR-10 Classification
+============================================================
+
+Model: nearest
+Prototypes per class: 100
+Competition iterations: 5
+Competition strength: 2.0
+Selection method: diverse
+
+----------------------------------------
+Loading CIFAR-10 dataset...
+CIFAR-10 already exists at ./data/cifar-10-batches-py
+Loaded CIFAR-10:
+  Training: (50000, 32, 32, 3), (50000,)
+  Test: (10000, 32, 32, 3), (10000,)
+Creating training subset (5000 samples per class)...
+Creating test subset (1000 samples per class)...
+
+Training set: 50000 images
+Test set: 10000 images
+After split - Train: 45000, Val: 5000
+
+----------------------------------------
+Creating model...
+
+----------------------------------------
+Training...
+Training Nearest Prototype MSC with 45000 images...
+  Processing class 0...
+  Processing class 1...
+  Processing class 2...
+  Processing class 3...
+  Processing class 4...
+  Processing class 5...
+  Processing class 6...
+  Processing class 7...
+  Processing class 8...
+  Processing class 9...
+Stored 1000 prototypes
+
+Training completed in 2.06 seconds
+
+----------------------------------------
+Evaluating on validation set...
+Evaluating Nearest Prototype MSC on 5000 images...
+  Processed 1000/5000 images
+  Processed 2000/5000 images
+  Processed 3000/5000 images
+  Processed 4000/5000 images
+  Processed 5000/5000 images
+
+Validation Results:
+  Accuracy: 34.94%
+  Correct: 1747/5000
+  Time: 9.93s
+
+----------------------------------------
+Evaluating on test set...
+Evaluating Nearest Prototype MSC on 10000 images...
+  Processed 1000/10000 images
+  Processed 2000/10000 images
+  Processed 3000/10000 images
+  Processed 4000/10000 images
+  Processed 5000/10000 images
+  Processed 6000/10000 images
+  Processed 7000/10000 images
+  Processed 8000/10000 images
+  Processed 9000/10000 images
+  Processed 10000/10000 images
+
+Test Results:
+  Accuracy: 35.22%
+  Correct: 3522/10000
+  Time: 19.80s
+
+Per-class accuracy:
+  airplane: 34.60%
+  automobile: 43.40%
+  bird: 19.40%
+  cat: 11.50%
+  deer: 23.70%
+  dog: 22.50%
+  frog: 66.10%
+  horse: 32.60%
+  ship: 55.90%
+  truck: 42.50%
+
+Results saved to ./results/results_nearest.json
+
+==========================================
+3/3: Running OPTIMIZED MSC (baseline)
+(Random projection features - for comparison)
+==========================================
+============================================================
+Map Seeking Circuits (MSC) - CIFAR-10 Classification
+============================================================
+
+Model: optimized
+Prototypes per class: 100
+Competition iterations: 5
+Competition strength: 2.0
+Selection method: diverse
+
+----------------------------------------
+Loading CIFAR-10 dataset...
+CIFAR-10 already exists at ./data/cifar-10-batches-py
+Loaded CIFAR-10:
+  Training: (50000, 32, 32, 3), (50000,)
+  Test: (10000, 32, 32, 3), (10000,)
+Creating training subset (5000 samples per class)...
+Creating test subset (1000 samples per class)...
+
+Training set: 50000 images
+Test set: 10000 images
+After split - Train: 45000, Val: 5000
+
+----------------------------------------
+Creating model...
+Built transformation space with 33 transformations
+
+----------------------------------------
+Training...
+Training MSC with 45000 images...
+Selected 1000 prototypes across 10 classes
+Caching prototype features...
+Cached 33000 prototype-transformation combinations
+
+Training completed in 520.44 seconds
+
+----------------------------------------
+Evaluating on validation set...
+Evaluating optimized MSC on 5000 images...
+  Processed 1000/5000 images
+  Processed 2000/5000 images
+  Processed 3000/5000 images
+  Processed 4000/5000 images
+  Processed 5000/5000 images
+
+Validation Results:
+  Accuracy: 15.96%
+  Correct: 798/5000
+  Time: 3.02s
+
+----------------------------------------
+Evaluating on test set...
+Evaluating optimized MSC on 10000 images...
+  Processed 1000/10000 images
+  Processed 2000/10000 images
+  Processed 3000/10000 images
+  Processed 4000/10000 images
+  Processed 5000/10000 images
+  Processed 6000/10000 images
+  Processed 7000/10000 images
+  Processed 8000/10000 images
+  Processed 9000/10000 images
+  Processed 10000/10000 images
+
+Test Results:
+  Accuracy: 15.41%
+  Correct: 1541/10000
+  Time: 6.04s
+
+Results saved to ./results/results_optimized.json
+
+==================================================
+ALL MODELS COMPLETED
+==================================================
+
+Results saved to: ./results
+
+==========================================
+RESULTS SUMMARY
+==========================================
+Model           Val Acc      Test Acc     Train Time   Eval Speed     
+------------------------------------------------------------------
+improved        27.60%       27.03%       90.0s        N/A            
+
+nearest         34.94%       35.22%       2.1s         N/A            
+
+optimized       15.96%       15.41%       520.4s       N/A            
+
+
+==================================================
+Job finished at: Wed Dec 31 01:22:34 PM PST 2025
+==================================================
